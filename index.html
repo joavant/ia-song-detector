@@ -897,8 +897,8 @@
       const isAI = m.ai_probability >= 0.5;
       const badgeClass = isAI ? "verdict-ai" : "verdict-human";
       const badgeText = isAI
-        ? `🤖 Likely AI (${aiPct}%)`
-        : `🎸 Likely Human (${(100 - m.ai_probability * 100).toFixed(1)}% Human)`;
+        ? `Likely AI (${aiPct}%)`
+        : `Likely Human (${(100 - m.ai_probability * 100).toFixed(1)}% Human)`;
       const barColor = isAI ? "var(--ai)" : "var(--human)";
 
       return `
@@ -935,8 +935,8 @@
 
       if (data.mode === "compare" && Array.isArray(data.results)) {
         const agreeIcon = data.agreement
-          ? `✅ All ${data.results.length} models agree!`
-          : "⚠️ Models show borderline differences on this track";
+          ? `All ${data.results.length} models agree!`
+          : "Models show borderline differences on this track";
         compareBannerWrap.innerHTML = `
           <div class="compare-banner">
             <strong>${agreeIcon}</strong>
@@ -1027,7 +1027,7 @@
 
       const samples = {
         resnet18: {
-          title: "🎓 Teacher — ResNet-18",
+          title: "Teacher — ResNet-18",
           arch: "resnet18",
           params: 11170881,
           ai_probability: 0.974,
@@ -1042,7 +1042,7 @@
           ],
         },
         efficientnet_b0: {
-          title: "🏆 Student — EfficientNet-B0 (Distilled)",
+          title: "Student — EfficientNet-B0 (Distilled)",
           arch: "efficientnet_b0",
           params: 4008253,
           ai_probability: 0.978,
@@ -1057,7 +1057,7 @@
           ],
         },
         mobilenetv3_small: {
-          title: "🚀 Student — MobileNetV3-Small (Distilled)",
+          title: "Student — MobileNetV3-Small (Distilled)",
           arch: "mobilenetv3_small",
           params: 927025,
           ai_probability: 0.968,
@@ -1072,7 +1072,7 @@
           ],
         },
         tinycnn: {
-          title: "⚡ Student — TinyCNN (Distilled)",
+          title: "Student — TinyCNN (Distilled)",
           arch: "tinycnn",
           params: 115841,
           ai_probability: 0.942,
