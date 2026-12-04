@@ -86,11 +86,11 @@
     }
 
     .brand-logo {
-  height: 36px;
-  width: auto;
-  border-radius: 8px;     /* Mets 50% si tu veux un logo rond, ou 0px pour carré */
-  object-fit: contain;
-     }
+      height: 36px;
+      width: auto;
+      border-radius: 8px;
+      object-fit: contain;
+    }
 
     .nav-links {
       display: flex;
@@ -289,6 +289,49 @@
       font-size: 0.94rem;
     }
 
+    .or-divider {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin: 1rem 0;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .or-divider::before,
+    .or-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .url-input-wrap {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .url-input-wrap input {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.75rem 0.95rem;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      transition: border-color 0.15s;
+    }
+
+    .url-input-wrap input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
     audio {
       display: none;
       width: 100%;
@@ -411,49 +454,6 @@
       border-radius: 8px;
       margin-bottom: 0.7rem;
     }
-    
-        .or-divider {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      margin: 1rem 0;
-      color: var(--muted);
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-
-    .or-divider::before,
-    .or-divider::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: var(--border);
-    }
-
-    .url-input-wrap {
-      display: flex;
-      gap: 0.5rem;
-      align-items: center;
-    }
-
-    .url-input-wrap input {
-      width: 100%;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 0.75rem 0.95rem;
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 0.92rem;
-      transition: border-color 0.15s;
-    }
-
-    .url-input-wrap input:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
 
     .verdict-ai {
       background: rgba(251, 113, 133, 0.15);
@@ -524,36 +524,6 @@
       display: block;
     }
 
-    details.api-config {
-      margin-top: 1.15rem;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    details.api-config summary {
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .api-row {
-      display: flex;
-      gap: 0.5rem;
-      margin-top: 0.6rem;
-      flex-wrap: wrap;
-    }
-
-    .api-row input {
-      flex: 1;
-      min-width: 240px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 0.45rem 0.7rem;
-      border-radius: 7px;
-      font-family: inherit;
-      font-size: 0.85rem;
-    }
-
     /* GRIDS & TABLES */
     .features-grid {
       display: grid;
@@ -622,10 +592,10 @@
 
     <!-- HEADER -->
     <header>
-          <div class="brand">
-            <img src="logo.png" alt="Logo IA_Song_Detector" class="brand-logo">
-            <span>IA_Song_Detector</span>
-          </div>
+      <div class="brand">
+        <img src="logo.png" alt="Logo IA_Song_Detector" class="brand-logo">
+        <span>IA_Song_Detector</span>
+      </div>
       <nav class="nav-links">
         <a class="btn-outline" href="#benchmarks">Benchmarks</a>
         <a class="btn-outline" href="#how-it-works">Codec Robustness</a>
@@ -641,13 +611,13 @@
         <span class="pill">Knowledge Distillation · 11,699 Tracks · Codec-Robust Audio AI</span>
         <h1>98.2% Accurate AI Song Detection</h1>
         <p class="subtitle">
-          Built solo by <a href="https://github.com/joavant" target="_blank" rel="noopener noreferrer">a high school student.</a>.
+          Built solo by <a href="https://github.com/joavant" target="_blank" rel="noopener noreferrer">a high school student</a>.
           Trained on <strong>11,699 songs (5,929 Human / 5,770 AI, 165h+)</strong> with symmetric YouTube codec
           re-encoding, then distilled from an <strong>11.17M ResNet-18 Teacher</strong> into compact students down to <strong>118k parameters</strong>.
         </p>
       </section>
 
-      <!-- KEY NUMBERS (from actual RTX 4060 test runs on n=1,170 songs) -->
+      <!-- KEY NUMBERS -->
       <section class="stats-grid">
         <div class="card">
           <span class="stat-number">98.21%</span>
@@ -715,11 +685,10 @@
             </label>
           </div>
 
-          <!-- 2. FILE UPLOAD -->
+          <!-- 2. FILE UPLOAD OR LINK -->
           <span class="selector-label">2. Upload Audio Track</span>
           <label class="dropzone" id="dropzone">
             <input type="file" id="audioInput" accept=".mp3,.wav,.m4a,.ogg,.opus,audio/*">
-            <div style="font-size: 1.65rem; margin-bottom: 0.3rem;"></div>
             <div><strong>Click to choose an audio file</strong> or drag &amp; drop here</div>
             <div style="font-size: 0.82rem; color: var(--muted); margin-top: 0.2rem;">
               MP3, WAV, M4A, OGG, Opus · Normalized to -20 dBFS RMS @ 32 kHz
@@ -727,7 +696,7 @@
             <div class="file-name" id="fileName"></div>
           </label>
 
-             <div class="or-divider">or paste any song link / title</div>
+          <div class="or-divider">or paste any song link / title</div>
 
           <div class="url-input-wrap">
             <input
@@ -861,6 +830,7 @@
     const modelOptions = document.querySelectorAll(".model-option");
     const dropzone = document.getElementById("dropzone");
     const audioInput = document.getElementById("audioInput");
+    const songUrlInput = document.getElementById("songUrlInput");
     const fileNameEl = document.getElementById("fileName");
     const audioPlayer = document.getElementById("audioPlayer");
     const analyzeBtn = document.getElementById("analyzeBtn");
@@ -870,20 +840,13 @@
     const compareBannerWrap = document.getElementById("compareBannerWrap");
     const modelsResultGrid = document.getElementById("modelsResultGrid");
     const segmentsGrid = document.getElementById("segmentsGrid");
-    const spaceInput = document.getElementById("spaceInput");
-    const checkSpaceBtn = document.getElementById("checkSpaceBtn");
 
     let selectedFile = null;
     let showingSamplePreview = false;
-    spaceInput.value = DEFAULT_GRADIO_SPACE;
 
     function getSelectedModel() {
       const checked = document.querySelector('input[name="modelChoice"]:checked');
       return checked ? checked.value : "mobilenetv3_small";
-    }
-
-    function getSpaceTarget() {
-      return (spaceInput.value || DEFAULT_GRADIO_SPACE).trim().replace(/\/+$/, "");
     }
 
     modelOptions.forEach((labelEl) => {
@@ -909,9 +872,16 @@
       return `${Math.round(n / 1e3)}k params`;
     }
 
+    function escapeHTML(str) {
+      const div = document.createElement("div");
+      div.textContent = String(str || "");
+      return div.innerHTML;
+    }
+
     function handleSelectedFile(file) {
       if (!file) return;
       selectedFile = file;
+      songUrlInput.value = "";
       showingSamplePreview = false;
       fileNameEl.textContent = `Selected: ${file.name} (${(file.size / 1048576).toFixed(2)} MB)`;
       audioPlayer.src = URL.createObjectURL(file);
@@ -921,6 +891,17 @@
     }
 
     audioInput.addEventListener("change", () => handleSelectedFile(audioInput.files[0]));
+
+    songUrlInput.addEventListener("input", () => {
+      if (songUrlInput.value.trim()) {
+        selectedFile = null;
+        audioInput.value = "";
+        fileNameEl.textContent = "";
+        audioPlayer.style.display = "none";
+        audioPlayer.removeAttribute("src");
+        statusMsg.textContent = "";
+      }
+    });
 
     dropzone.addEventListener("dragover", (e) => {
       e.preventDefault();
@@ -945,7 +926,7 @@
       return `
         <div class="model-res-card">
           <div class="model-res-header">
-            <span class="model-res-title">${m.title}</span>
+            <span class="model-res-title">${escapeHTML(m.title)}</span>
             <span class="model-res-latency">${m.inference_ms_per_clip} ms/clip · ${formatParams(m.params)}</span>
           </div>
           <div class="verdict-badge ${badgeClass}">${badgeText}</div>
@@ -969,6 +950,11 @@
         return;
       }
 
+      if (data.source_title) {
+        statusMsg.style.color = "var(--muted)";
+        statusMsg.textContent = `Track: ${data.source_title}`;
+      }
+
       resultPanel.style.display = "block";
       compareBannerWrap.innerHTML = "";
       modelsResultGrid.innerHTML = "";
@@ -981,7 +967,7 @@
         compareBannerWrap.innerHTML = `
           <div class="compare-banner">
             <strong>${agreeIcon}</strong>
-            <span>Fastest student (<code>${data.fastest_arch}</code>) ran <strong style="color: var(--accent);">${data.speedup_x}× faster</strong> than Teacher on this device</span>
+            <span>Fastest student (<code>${escapeHTML(data.fastest_arch)}</code>) ran <strong style="color: var(--accent);">${data.speedup_x}× faster</strong> than Teacher on this device</span>
           </div>
         `;
         modelsResultGrid.innerHTML = data.results.map(buildModelCardHTML).join("");
@@ -1028,11 +1014,12 @@
       }
     }
 
-    // Live Gradio Space call
+    // Live Gradio Space call (File OR URL)
     analyzeBtn.addEventListener("click", async () => {
-      if (!selectedFile) {
+      const cleanUrl = songUrlInput.value.trim();
+      if (!selectedFile && !cleanUrl) {
         statusMsg.style.color = "var(--ai)";
-        statusMsg.textContent = "Please choose an audio file first (or click 'Preview Sample Output').";
+        statusMsg.textContent = "Please choose an audio file or paste a song link first.";
         return;
       }
 
@@ -1040,26 +1027,30 @@
       analyzeBtn.disabled = true;
       showingSamplePreview = false;
       statusMsg.style.color = "var(--accent)";
-      statusMsg.textContent = `Running ${choice} on Gradio Space...`;
+      statusMsg.textContent = cleanUrl
+        ? `Fetching link & running ${choice}...`
+        : `Running ${choice} on Gradio Space...`;
 
       try {
         const { Client, handle_file } = await import(
           "https://cdn.jsdelivr.net/npm/@gradio/client/dist/index.min.js"
         );
-        const app = await Client.connect(getSpaceTarget());
-        const fileRef = handle_file ? handle_file(selectedFile) : selectedFile;
-        const result = await app.predict("/predict", [fileRef, choice]);
+        const app = await Client.connect(DEFAULT_GRADIO_SPACE);
+        const filePayload = cleanUrl
+          ? null
+          : (handle_file ? handle_file(selectedFile) : selectedFile);
+        const result = await app.predict("/predict", [filePayload, choice, cleanUrl]);
         statusMsg.textContent = "";
         renderResponse(result.data[0]);
       } catch (err) {
         statusMsg.style.color = "var(--ai)";
-        statusMsg.textContent = `Could not reach Gradio Space "${getSpaceTarget()}" (${err.message}). Start gradio_space/app.py or check ⚙️ Space Settings.`;
+        statusMsg.textContent = `Could not reach Gradio Space "${DEFAULT_GRADIO_SPACE}" (${err.message}).`;
       } finally {
         analyzeBtn.disabled = false;
       }
     });
 
-    // Offline sample output so you can preview every model option right now!
+    // Offline sample output
     function showSampleOutput() {
       showingSamplePreview = true;
       const choice = getSelectedModel();
@@ -1151,26 +1142,7 @@
     }
 
     demoBtn.addEventListener("click", showSampleOutput);
-
-    checkSpaceBtn.addEventListener("click", async () => {
-      statusMsg.style.color = "var(--accent)";
-      statusMsg.textContent = `Connecting to Gradio Space "${getSpaceTarget()}"...`;
-      try {
-        const { Client } = await import(
-          "https://cdn.jsdelivr.net/npm/@gradio/client/dist/index.min.js"
-        );
-        const app = await Client.connect(getSpaceTarget());
-        const res = await app.predict("/health", []);
-        const info = res.data[0];
-        const names = (info.loaded_architectures || []).map((x) => x.arch).join(", ") || "none yet";
-        statusMsg.style.color = "var(--human)";
-        statusMsg.textContent = `Connected! Loaded models in Space: ${names}`;
-      } catch (err) {
-        statusMsg.style.color = "var(--ai)";
-        statusMsg.textContent = `Could not reach "${getSpaceTarget()}" (${err.message}).`;
-      }
-    });
   </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a649c10c2f3d225f',t:'MTc5NjM3NjIyNA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a649c10c2f3d225f',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</body>
 
 </html>
