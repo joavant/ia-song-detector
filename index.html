@@ -962,8 +962,8 @@
 
       if (data.mode === "compare" && Array.isArray(data.results)) {
         const agreeIcon = data.agreement
-          ? `All ${data.results.length} models agree! Be aware that models can make mistake'
-          : "Models show borderline differences on this track. Be aware that models can make mistake";
+          ? `All ${data.results.length} models agree! Be aware that models can make mistakes.`
+          : "Models show borderline differences on this track. Be aware that models can make mistakes.";
         compareBannerWrap.innerHTML = `
           <div class="compare-banner">
             <strong>${agreeIcon}</strong>
