@@ -411,6 +411,49 @@
       border-radius: 8px;
       margin-bottom: 0.7rem;
     }
+    
+        .or-divider {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin: 1rem 0;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .or-divider::before,
+    .or-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .url-input-wrap {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .url-input-wrap input {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.75rem 0.95rem;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      transition: border-color 0.15s;
+    }
+
+    .url-input-wrap input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
 
     .verdict-ai {
       background: rgba(251, 113, 133, 0.15);
@@ -683,6 +726,16 @@
             </div>
             <div class="file-name" id="fileName"></div>
           </label>
+
+             <div class="or-divider">or paste any song link / title</div>
+
+          <div class="url-input-wrap">
+            <input
+              type="text"
+              id="songUrlInput"
+              placeholder="🔗 Paste a Spotify, Deezer, Suno, SoundCloud, or YouTube link (or 'Artist - Title')..."
+            >
+          </div>
 
           <audio id="audioPlayer" controls></audio>
 
