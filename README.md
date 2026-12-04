@@ -1,6 +1,6 @@
 # IA_Song_Detector — Codec-Robust AI Music Detection & Knowledge Distillation
 
-**IA_Song_Detector** is a deep learning system that distinguishes AI-generated songs (Suno, Udio, MusicGen, and related neural audio models) from human-created music. Built by [Joachim](https://github.com/joavant), the project pairs an **anti-shortcut audio training pipeline** with **Knowledge Distillation**, compressing an `11.17M`-parameter Teacher network down to lightweight Student architectures (`4.01M`, `927k`, and `116k` parameters) capable of real-time CPU inference in a few milliseconds per clip.
+**IA_Song_Detector** is a deep learning system that distinguishes AI-generated songs (Suno, Udio, MusicGen, and related neural audio models) from human-created music. Built by [Joachim](https://github.com/joavant), the project pairs an **anti-shortcut audio training pipeline** with **Knowledge Distillation**, compressing an `11.17M`-parameter Teacher network down to lightweight Student architectures (`4.01M`, `927k`, and `116k` parameters) capable of real-time CPU inference in a few milliseconds per clip. This is the link to the **[dataset](https://huggingface.co/datasets/jojomoi-meme/IA_Humain_music)**.
 
 ---
 
