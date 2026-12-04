@@ -702,7 +702,7 @@
             <input
               type="text"
               id="songUrlInput"
-              placeholder="🔗 Paste a Spotify, Deezer, Suno, SoundCloud, or YouTube link (or 'Artist - Title')..."
+              placeholder="Paste a Spotify, Deezer, Suno, SoundCloud, or YouTube link (or 'Artist - Title')..."
             >
           </div>
 
@@ -962,8 +962,8 @@
 
       if (data.mode === "compare" && Array.isArray(data.results)) {
         const agreeIcon = data.agreement
-          ? `All ${data.results.length} models agree!`
-          : "Models show borderline differences on this track";
+          ? `All ${data.results.length} models agree! Be aware that models can make mistake'
+          : "Models show borderline differences on this track. Be aware that models can make mistake";
         compareBannerWrap.innerHTML = `
           <div class="compare-banner">
             <strong>${agreeIcon}</strong>
